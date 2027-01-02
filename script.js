@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react"
+import React, { useState,useEffect, useCallback } from "react"
 import ReactDOM from "react-dom/client"
 
 function App(){
@@ -7,8 +7,8 @@ function App(){
     const[numberstate, setnumberstate] = useState(false);
     const[characterstate, setcharacterstate] = useState(false);
 
-    function passgenerator(){
-        let string = "";
+  let passgenerator =   useCallback(()=>{
+          let string = "";
         string+="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
         if(numberstate){
             string+="0123456789";
@@ -17,19 +17,20 @@ function App(){
             string+="!@~#$%^&*(){}[]<>.,/=-_";
         }
        password ="";
+       
         for(let i=0; i<length; i++){
          let index =    Math.floor(Math.random()*string.length);
          password+=string[index];
         }
 // agr password ko ui me show krana hain toh setter function ko call karni pdegi
 setPassword(password);
+    },[length,numberstate,characterstate]);
 
-    }
 // useEffect ka callback function sbse last me execute hota hain 
 // useeffect ka callback function tab chlega jab actually me koi change hua hain 
     useEffect(()=>{
         passgenerator();
-    },[length,numberstate,characterstate])
+    },[passgenerator])
 
     return(
         <div className="container">
